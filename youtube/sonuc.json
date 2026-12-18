@@ -8,5 +8,15 @@
     "kapak": true,
     "zaman": "2026-12-18T08:36:09+00:00",
     "deneme": 1
+  },
+  "02-dask": {
+    "durum": "paylasildi",
+    "video_id": "lWUqXMKrENQ",
+    "url": "https://www.youtube.com/shorts/lWUqXMKrENQ",
+    "kanal": "Alıcılar Sigorta",
+    "gizlilik": "public",
+    "kapak": true,
+    "zaman": "2026-12-18T09:44:12+00:00",
+    "deneme": 1
   }
 }
