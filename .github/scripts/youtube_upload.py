@@ -12,11 +12,13 @@ import json
 import os
 import sys
 import tempfile
+import time
 import urllib.parse
 import urllib.request
 
 KUYRUK = "youtube/kuyruk.json"
 SONUC = "youtube/sonuc.json"
+KAPAK_YENILE = "youtube/kapak_yenile.json"
 MAX_DENEME = 3
 GUNLUK_SINIR = 6
 
@@ -104,11 +106,9 @@ def sec(kuyruk, sonuc):
     return None
 
 
-def yukle(it):
+def yt_istemci():
     from google.oauth2.credentials import Credentials
     from googleapiclient.discovery import build
-    from googleapiclient.errors import HttpError
-    from googleapiclient.http import MediaFileUpload
 
     env = os.environ
     creds = Credentials(
@@ -118,7 +118,55 @@ def yukle(it):
         client_id=env["YT_CLIENT_ID"],
         client_secret=env["YT_CLIENT_SECRET"],
     )
-    yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
+    return build("youtube", "v3", credentials=creds, cache_discovery=False)
+
+
+def islenme_durumu(yt, vid):
+    r = yt.videos().list(part="processingDetails,status", id=vid).execute()
+    if not r.get("items"):
+        return "yok"
+    v = r["items"][0]
+    return (v.get("processingDetails") or {}).get("processingStatus") or v.get("status", {}).get("uploadStatus", "")
+
+
+def kapak_uygula(yt, vid, cover, bekle_sn=0):
+    """Shorts icin kapak ancak video islendikten sonra uygulanir (Google thumbnails.set notu).
+    Donus: True (uygulandi), "bekliyor" (video hala isleniyor) veya hata metni."""
+    from googleapiclient.errors import HttpError
+    from googleapiclient.http import MediaFileUpload
+
+    bitis = time.time() + bekle_sn
+    while True:
+        durum = islenme_durumu(yt, vid)
+        if durum in ("succeeded", "processed"):
+            break
+        if durum in ("failed", "terminated", "rejected", "yok"):
+            return f"video durumu: {durum}"
+        if time.time() >= bitis:
+            return "bekliyor"
+        time.sleep(20)
+    try:
+        cpath = os.path.join(tempfile.mkdtemp(), "kapak.jpg")
+        indir(cover, cpath)
+        yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(cpath, mimetype="image/jpeg")).execute()
+        return True
+    except (HttpError, OSError, ValueError) as e:
+        return str(e)[:300]
+
+
+def kapak_ver(out, sonucu):
+    if sonucu is True:
+        out.update(kapak=True, kapak_islendi_sonra=True)
+        out.pop("kapak_hata", None)
+    else:
+        out["kapak"] = False
+        out["kapak_hata"] = sonucu
+
+
+def yukle(it):
+    from googleapiclient.http import MediaFileUpload
+
+    yt = yt_istemci()
     title = it["title"].strip()[:100]
 
     ch = yt.channels().list(part="contentDetails,snippet", mine=True).execute()
@@ -162,20 +210,59 @@ def yukle(it):
            "kanal": kanal, "gizlilik": resp.get("status", {}).get("privacyStatus")}
     cover = (it.get("cover_url") or "").strip()
     if cover:
-        try:
-            cpath = os.path.join(tmp, "kapak.jpg")
-            indir(cover, cpath)
-            yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(cpath, mimetype="image/jpeg")).execute()
-            out["kapak"] = True
-        except (HttpError, OSError, ValueError) as e:
-            out["kapak"] = False
-            out["kapak_hata"] = str(e)[:300]
+        out["cover_url"] = cover
+        kapak_ver(out, kapak_uygula(yt, vid, cover, bekle_sn=600))
     return out
+
+
+def yaz(sonuc, etiket):
+    os.makedirs("youtube", exist_ok=True)
+    with open(SONUC, "w", encoding="utf-8") as f:
+        json.dump(sonuc, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    with open("youtube/.son_klasor", "w") as f:
+        f.write(etiket)
+
+
+def kapak_turu(sonuc, kuyruk):
+    """Kapagi video islendikten sonra uygulanmamis yuklemeler icin kapagi (yeniden) uygular."""
+    ek = oku(KAPAK_YENILE, {})
+    for k, v in ek.items():
+        if k not in sonuc:
+            sonuc[k] = {"durum": "paylasildi", "video_id": v["video_id"],
+                        "url": f"https://www.youtube.com/shorts/{v['video_id']}",
+                        "cover_url": v["cover_url"], "kaynak": v.get("kaynak", "windsor")}
+    kapaklar = {it["klasor"]: it.get("cover_url") for it in kuyruk if it.get("klasor")}
+    kapaklar.update({k: v["cover_url"] for k, v in ek.items()})
+    bekleyen = [(k, v) for k, v in sonuc.items()
+                if v.get("video_id") and not v.get("kapak_islendi_sonra") and v.get("kapak_deneme", 0) < 5]
+    if not bekleyen:
+        return False
+    yt = yt_istemci()
+    for k, v in bekleyen[:8]:
+        cover = v.get("cover_url") or kapaklar.get(k)
+        if not cover:
+            continue
+        v["cover_url"] = cover
+        v["kapak_deneme"] = v.get("kapak_deneme", 0) + 1
+        r = kapak_uygula(yt, v["video_id"], cover)
+        kapak_ver(v, r)
+        print(f"Kapak {k}: {r}")
+    return True
 
 
 def main():
     kuyruk = tum_kuyruklar()
     sonuc = oku(SONUC, {})
+    anahtar_var = all(os.environ.get(x) for x in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"))
+    degisti = False
+    if anahtar_var:
+        try:
+            degisti = kapak_turu(sonuc, kuyruk)
+        except Exception as e:  # noqa: BLE001
+            print(f"Kapak turu hatasi: {e}")
+    if degisti:
+        yaz(sonuc, "kapak")
     bugun = now().date().isoformat()
     bugun_yuklenen = sum(1 for v in sonuc.values() if v.get("video_id") and str(v.get("zaman", "")).startswith(bugun))
     if bugun_yuklenen >= GUNLUK_SINIR:
@@ -188,7 +275,7 @@ def main():
     k = it["klasor"]
     print(f"Secilen: {k}")
     onceki = sonuc.get(k, {})
-    if not all(os.environ.get(x) for x in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN")):
+    if not anahtar_var:
         out = {"durum": "hata", "hata": "YT_* gizli anahtarlari eksik"}
     else:
         try:
@@ -198,12 +285,7 @@ def main():
     out["zaman"] = now().isoformat(timespec="seconds")
     out["deneme"] = onceki.get("deneme", 0) + 1
     sonuc[k] = out
-    os.makedirs("youtube", exist_ok=True)
-    with open(SONUC, "w", encoding="utf-8") as f:
-        json.dump(sonuc, f, ensure_ascii=False, indent=2)
-        f.write("\n")
-    with open("youtube/.son_klasor", "w") as f:
-        f.write(f"{k} {out['durum']}")
+    yaz(sonuc, f"{k} {out['durum']}")
     print(json.dumps(out, ensure_ascii=False))
     return 0 if out["durum"] != "hata" else 1
 
