@@ -7,7 +7,10 @@
     "gizlilik": "public",
     "kapak": true,
     "zaman": "2026-12-18T08:36:09+00:00",
-    "deneme": 1
+    "deneme": 1,
+    "cover_url": "https://raw.githubusercontent.com/aybekhanural/alicilarsigorta-reels/95dcaac864f9abf582ab760158a5b3ea860d0a88/10-dal-dusmesi-kasko/kapak.jpg",
+    "kapak_deneme": 1,
+    "kapak_islendi_sonra": true
   },
   "02-dask": {
     "durum": "paylasildi",
@@ -17,7 +20,10 @@
     "gizlilik": "public",
     "kapak": true,
     "zaman": "2026-12-18T09:44:12+00:00",
-    "deneme": 1
+    "deneme": 1,
+    "cover_url": "https://raw.githubusercontent.com/aybekhanural/alicilarsigorta-reels/55b42b8bd2122d5380c9a91284fa77c1d1ccbd8b/02-dask/kapak.jpg",
+    "kapak_deneme": 1,
+    "kapak_islendi_sonra": true
   },
   "03-kis-lastigi": {
     "durum": "paylasildi",
@@ -27,7 +33,10 @@
     "gizlilik": "public",
     "kapak": true,
     "zaman": "2026-12-18T12:47:29+00:00",
-    "deneme": 1
+    "deneme": 1,
+    "cover_url": "https://raw.githubusercontent.com/aybekhanural/alicilarsigorta-reels/55b42b8bd2122d5380c9a91284fa77c1d1ccbd8b/03-kis-lastigi/kapak.jpg",
+    "kapak_deneme": 1,
+    "kapak_islendi_sonra": true
   },
   "11-emtia-nakliyat": {
     "durum": "paylasildi",
@@ -37,6 +46,29 @@
     "gizlilik": "public",
     "kapak": true,
     "zaman": "2026-12-18T15:36:51+00:00",
-    "deneme": 1
+    "deneme": 1,
+    "cover_url": "https://raw.githubusercontent.com/aybekhanural/alicilarsigorta-reels/95dcaac864f9abf582ab760158a5b3ea860d0a88/11-emtia-nakliyat/kapak.jpg",
+    "kapak_deneme": 1,
+    "kapak_islendi_sonra": true
+  },
+  "01-kasko-trafik": {
+    "durum": "paylasildi",
+    "video_id": "-uz4qnOkCOs",
+    "url": "https://www.youtube.com/shorts/-uz4qnOkCOs",
+    "cover_url": "https://raw.githubusercontent.com/aybekhanural/alicilarsigorta-reels/main/01-kasko-trafik/kapak.jpg",
+    "kaynak": "windsor",
+    "kapak_deneme": 1,
+    "kapak": true,
+    "kapak_islendi_sonra": true
+  },
+  "08-donan-borular": {
+    "durum": "paylasildi",
+    "video_id": "uJyDeT3I5SM",
+    "url": "https://www.youtube.com/shorts/uJyDeT3I5SM",
+    "cover_url": "https://raw.githubusercontent.com/aybekhanural/alicilarsigorta-reels/1c8697fec9febe33e5fc7d8686a38e79ffb6d2a7/08-donan-borular/kapak.jpg",
+    "kaynak": "windsor",
+    "kapak_deneme": 1,
+    "kapak": true,
+    "kapak_islendi_sonra": true
   }
 }
