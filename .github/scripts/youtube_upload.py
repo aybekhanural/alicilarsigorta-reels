@@ -12,11 +12,56 @@ import json
 import os
 import sys
 import tempfile
+import urllib.parse
 import urllib.request
 
 KUYRUK = "youtube/kuyruk.json"
 SONUC = "youtube/sonuc.json"
 MAX_DENEME = 3
+GUNLUK_SINIR = 6
+
+
+def gh_get(path, raw=False):
+    repo = os.environ.get("GITHUB_REPOSITORY", "aybekhanural/alicilarsigorta-reels")
+    req = urllib.request.Request(
+        f"https://api.github.com/repos/{repo}/{path}",
+        headers={"Authorization": f"Bearer {os.environ.get('GH_TOKEN', '')}",
+                 "Accept": "application/vnd.github.raw" if raw else "application/vnd.github+json",
+                 "User-Agent": "reels-uploader"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return r.read()
+
+
+def tum_kuyruklar():
+    """main'in ve claude/* dallarinin youtube/kuyruk.json'larini birlestirir (klasor basina ilk kayit)."""
+    ogeler = list(oku(KUYRUK, []))
+    dallar = []
+    for sayfa in range(1, 6):
+        try:
+            b = json.loads(gh_get(f"branches?per_page=100&page={sayfa}"))
+        except Exception as e:  # noqa: BLE001
+            print(f"Dal listesi okunamadi: {e}")
+            break
+        dallar += [x["name"] for x in b]
+        if len(b) < 100:
+            break
+    for d in dallar:
+        if not d.startswith("claude/"):
+            continue
+        try:
+            ek = json.loads(gh_get(f"contents/{KUYRUK}?ref={urllib.parse.quote(d, safe='')}", raw=True))
+            if isinstance(ek, list):
+                ogeler += ek
+        except Exception:  # noqa: BLE001
+            pass
+    gorulen, sonuc = set(), []
+    for it in ogeler:
+        k = it.get("klasor")
+        if k and k not in gorulen:
+            gorulen.add(k)
+            sonuc.append(it)
+    sonuc.sort(key=lambda it: it.get("zaman") or "")
+    return sonuc
 
 
 def now():
@@ -128,8 +173,13 @@ def yukle(it):
 
 
 def main():
-    kuyruk = oku(KUYRUK, [])
+    kuyruk = tum_kuyruklar()
     sonuc = oku(SONUC, {})
+    bugun = now().date().isoformat()
+    bugun_yuklenen = sum(1 for v in sonuc.values() if v.get("video_id") and str(v.get("zaman", "")).startswith(bugun))
+    if bugun_yuklenen >= GUNLUK_SINIR:
+        print(f"Gunluk sinir ({GUNLUK_SINIR}) doldu.")
+        return 0
     it = sec(kuyruk, sonuc)
     if not it:
         print("Sirasi gelmis video yok.")
