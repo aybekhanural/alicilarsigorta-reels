@@ -54,14 +54,15 @@ def tum_kuyruklar():
                 ogeler += ek
         except Exception:  # noqa: BLE001
             pass
-    gorulen, sonuc = set(), []
+    # Ayni klasor birden fazla yerde siradaysa en erken zamanli kayit gecerli.
+    secili = {}
     for it in ogeler:
         k = it.get("klasor")
-        if k and k not in gorulen:
-            gorulen.add(k)
-            sonuc.append(it)
-    sonuc.sort(key=lambda it: it.get("zaman") or "")
-    return sonuc
+        if not k:
+            continue
+        if k not in secili or (it.get("zaman") or "") < (secili[k].get("zaman") or ""):
+            secili[k] = it
+    return sorted(secili.values(), key=lambda it: it.get("zaman") or "")
 
 
 def now():
