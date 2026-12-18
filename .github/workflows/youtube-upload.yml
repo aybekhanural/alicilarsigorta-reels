@@ -1,0 +1,56 @@
+name: YouTube Shorts yukle
+
+# Saatte bir calisir (yalnizca main). Sira: main ve claude/* dallarindaki
+# youtube/kuyruk.json dosyalarinin birlesimi (Claude'un gorevleri yazar).
+# Sonuc: main'deki youtube/sonuc.json (yalnizca bu is akisi yazar).
+# Zamani gelmis ve sonuc.json'da basarili kaydi olmayan ilk ogeyi yukler;
+# her calismada en fazla 1 video, gunde en fazla 6.
+# Gizli anahtarlar: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN
+on:
+  schedule:
+    - cron: "3 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: youtube-upload
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  upload:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github
+            youtube
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet "google-api-python-client==2.*" "google-auth==2.*"
+      - name: Yukle
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+        run: python .github/scripts/youtube_upload.py
+      - name: Sonucu kaydet
+        if: always()
+        run: |
+          [ -f youtube/sonuc.json ] || exit 0
+          git config user.name "youtube-uploader"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add youtube/sonuc.json
+          git diff --cached --quiet && exit 0
+          git commit -m "YouTube sonuc: $(cat youtube/.son_klasor 2>/dev/null)"
+          for i in 1 2 3 4; do
+            git pull --rebase --quiet origin main && git push --quiet origin HEAD:main && exit 0
+            sleep $((i*5))
+          done
+          exit 1
