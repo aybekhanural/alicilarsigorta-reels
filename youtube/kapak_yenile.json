@@ -1,0 +1,17 @@
+{
+  "01-kasko-trafik": {
+    "video_id": "-uz4qnOkCOs",
+    "cover_url": "https://raw.githubusercontent.com/aybekhanural/alicilarsigorta-reels/main/01-kasko-trafik/kapak.jpg",
+    "kaynak": "windsor"
+  },
+  "08-donan-borular": {
+    "video_id": "uJyDeT3I5SM",
+    "cover_url": "https://raw.githubusercontent.com/aybekhanural/alicilarsigorta-reels/1c8697fec9febe33e5fc7d8686a38e79ffb6d2a7/08-donan-borular/kapak.jpg",
+    "kaynak": "windsor"
+  },
+  "10-dal-dusmesi-kasko": {
+    "video_id": "u61vc11nJk8",
+    "cover_url": "https://raw.githubusercontent.com/aybekhanural/alicilarsigorta-reels/95dcaac864f9abf582ab760158a5b3ea860d0a88/10-dal-dusmesi-kasko/kapak.jpg",
+    "kaynak": "api"
+  }
+}
