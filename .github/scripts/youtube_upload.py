@@ -1,31 +1,34 @@
-"""Bir reels'i YouTube Shorts olarak yukler, kapagini ekler.
+"""youtube/kuyruk.json'daki sirasi gelmis ilk reels'i YouTube Shorts olarak yukler.
 
-Sonucu tek satir halinde "::notice title=SONUC::{json}" olarak yazar; Claude'un
-gorevi bunu check-run annotation'larindan okur. Ayni baslikli video kanalin son
-50 yuklemesinde varsa tekrar yuklemez (cift yuklemeye karsi).
+kuyruk.json: [{"klasor", "video_url", "cover_url", "title", "description",
+               "tags": [..], "zaman": "2026-12-18T12:15:00+03:00", "privacy": "public"}]
+sonuc.json:  {"<klasor>": {"durum": "paylasildi"|"hata"|"zaten_var", "video_id", "url",
+               "kapak", "zaman", "hata", "deneme"}}
+Hata alan oge 3 denemeye kadar sonraki calismalarda tekrar denenir; video
+yuklendiyse (video_id varsa) asla tekrar yuklenmez.
 """
+import datetime as dt
 import json
 import os
 import sys
 import tempfile
 import urllib.request
 
-from google.oauth2.credentials import Credentials
-from googleapiclient.discovery import build
-from googleapiclient.errors import HttpError
-from googleapiclient.http import MediaFileUpload
-
-SCOPES = ["https://www.googleapis.com/auth/youtube"]
+KUYRUK = "youtube/kuyruk.json"
+SONUC = "youtube/sonuc.json"
+MAX_DENEME = 3
 
 
-def sonuc(**kw):
-    kw.setdefault("klasor", os.environ.get("IN_KLASOR", ""))
-    line = json.dumps(kw, ensure_ascii=False)
-    print(f"::notice title=SONUC::{line}")
-    summary = os.environ.get("GITHUB_STEP_SUMMARY")
-    if summary:
-        with open(summary, "a", encoding="utf-8") as f:
-            f.write(f"```json\n{line}\n```\n")
+def now():
+    return dt.datetime.now(dt.timezone.utc)
+
+
+def oku(path, default):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return default
 
 
 def indir(url, path):
@@ -38,58 +41,65 @@ def indir(url, path):
     return os.path.getsize(path)
 
 
-def main():
+def sec(kuyruk, sonuc):
+    for it in kuyruk:
+        k = it.get("klasor")
+        if not k:
+            continue
+        s = sonuc.get(k, {})
+        if s.get("video_id") or s.get("durum") in ("paylasildi", "zaten_var"):
+            continue
+        if s.get("deneme", 0) >= MAX_DENEME:
+            continue
+        z = it.get("zaman")
+        if z and dt.datetime.fromisoformat(z) > now():
+            continue
+        return it
+    return None
+
+
+def yukle(it):
+    from google.oauth2.credentials import Credentials
+    from googleapiclient.discovery import build
+    from googleapiclient.errors import HttpError
+    from googleapiclient.http import MediaFileUpload
+
     env = os.environ
-    for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"):
-        if not env.get(k):
-            sonuc(durum="hata", hata=f"{k} gizli anahtari tanimli degil")
-            return 1
-
-    title = env["IN_TITLE"].strip()[:100]
-    description = env["IN_DESCRIPTION"].replace("\\n", "\n")[:5000]
-    tags = [t.strip().lstrip("#") for t in env.get("IN_TAGS", "").split(",") if t.strip()]
-    privacy = env.get("IN_PRIVACY") or "public"
-
     creds = Credentials(
         None,
         refresh_token=env["YT_REFRESH_TOKEN"],
         token_uri="https://oauth2.googleapis.com/token",
         client_id=env["YT_CLIENT_ID"],
         client_secret=env["YT_CLIENT_SECRET"],
-        scopes=SCOPES,
     )
     yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
+    title = it["title"].strip()[:100]
 
-    # Cift yukleme kontrolu: kanalin son 50 yuklemesinde ayni baslik var mi?
     ch = yt.channels().list(part="contentDetails,snippet", mine=True).execute()
     if not ch.get("items"):
-        sonuc(durum="hata", hata="Yetkili hesapta YouTube kanali bulunamadi")
-        return 1
+        return {"durum": "hata", "hata": "Yetkili hesapta YouTube kanali yok"}
     kanal = ch["items"][0]["snippet"]["title"]
     uploads = ch["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
     items = yt.playlistItems().list(part="snippet", playlistId=uploads, maxResults=50).execute()
-    for it in items.get("items", []):
-        if it["snippet"]["title"].strip() == title:
-            vid = it["snippet"]["resourceId"]["videoId"]
-            sonuc(durum="zaten_var", video_id=vid, url=f"https://www.youtube.com/shorts/{vid}", kanal=kanal)
-            return 0
+    for p in items.get("items", []):
+        if p["snippet"]["title"].strip() == title:
+            vid = p["snippet"]["resourceId"]["videoId"]
+            return {"durum": "zaten_var", "video_id": vid, "url": f"https://www.youtube.com/shorts/{vid}", "kanal": kanal}
 
     tmp = tempfile.mkdtemp()
     vpath = os.path.join(tmp, "video.mp4")
-    size = indir(env["IN_VIDEO_URL"], vpath)
-    print(f"Video indirildi: {size} bayt, kanal: {kanal}")
-
+    print(f"Video indirildi: {indir(it['video_url'], vpath)} bayt, kanal: {kanal}")
     body = {
         "snippet": {
             "title": title,
-            "description": description,
-            "tags": tags,
+            "description": it.get("description", "")[:5000],
+            "tags": [t.strip().lstrip("#") for t in it.get("tags", []) if t.strip()],
             "categoryId": "22",
             "defaultLanguage": "tr",
             "defaultAudioLanguage": "tr",
         },
         "status": {
-            "privacyStatus": privacy,
+            "privacyStatus": it.get("privacy", "public"),
             "selfDeclaredMadeForKids": False,
             "containsSyntheticMedia": True,
         },
@@ -98,15 +108,13 @@ def main():
     req = yt.videos().insert(part="snippet,status", body=body, media_body=media, notifySubscribers=True)
     resp = None
     while resp is None:
-        status, resp = req.next_chunk()
-        if status:
-            print(f"Yukleniyor: %{int(status.progress() * 100)}")
+        st, resp = req.next_chunk()
+        if st:
+            print(f"Yukleniyor: %{int(st.progress() * 100)}")
     vid = resp["id"]
     out = {"durum": "paylasildi", "video_id": vid, "url": f"https://www.youtube.com/shorts/{vid}",
-           "kanal": kanal, "gizlilik": resp.get("status", {}).get("privacyStatus"),
-           "sentetik": resp.get("status", {}).get("containsSyntheticMedia")}
-
-    cover = env.get("IN_COVER_URL", "").strip()
+           "kanal": kanal, "gizlilik": resp.get("status", {}).get("privacyStatus")}
+    cover = (it.get("cover_url") or "").strip()
     if cover:
         try:
             cpath = os.path.join(tmp, "kapak.jpg")
@@ -116,16 +124,38 @@ def main():
         except (HttpError, OSError, ValueError) as e:
             out["kapak"] = False
             out["kapak_hata"] = str(e)[:300]
-    sonuc(**out)
-    return 0
+    return out
+
+
+def main():
+    kuyruk = oku(KUYRUK, [])
+    sonuc = oku(SONUC, {})
+    it = sec(kuyruk, sonuc)
+    if not it:
+        print("Sirasi gelmis video yok.")
+        return 0
+    k = it["klasor"]
+    print(f"Secilen: {k}")
+    onceki = sonuc.get(k, {})
+    if not all(os.environ.get(x) for x in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN")):
+        out = {"durum": "hata", "hata": "YT_* gizli anahtarlari eksik"}
+    else:
+        try:
+            out = yukle(it)
+        except Exception as e:  # noqa: BLE001
+            out = {"durum": "hata", "hata": f"{type(e).__name__}: {str(e)[:400]}"}
+    out["zaman"] = now().isoformat(timespec="seconds")
+    out["deneme"] = onceki.get("deneme", 0) + 1
+    sonuc[k] = out
+    os.makedirs("youtube", exist_ok=True)
+    with open(SONUC, "w", encoding="utf-8") as f:
+        json.dump(sonuc, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    with open("youtube/.son_klasor", "w") as f:
+        f.write(f"{k} {out['durum']}")
+    print(json.dumps(out, ensure_ascii=False))
+    return 0 if out["durum"] != "hata" else 1
 
 
 if __name__ == "__main__":
-    try:
-        sys.exit(main())
-    except HttpError as e:
-        sonuc(durum="hata", hata=f"HTTP {e.resp.status}: {str(e)[:400]}")
-        sys.exit(1)
-    except Exception as e:  # noqa: BLE001
-        sonuc(durum="hata", hata=f"{type(e).__name__}: {str(e)[:400]}")
-        sys.exit(1)
+    sys.exit(main())

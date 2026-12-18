@@ -1,42 +1,24 @@
 name: YouTube Shorts yukle
 
-# Claude'un zamanlanmis gorevi bu is akisini workflow_dispatch ile tetikler.
-# Gizli anahtarlar (Settings > Secrets and variables > Actions):
-#   YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN
+# Kuyruk: youtube/kuyruk.json (Claude'un gorevleri yazar).
+# Sonuc:  youtube/sonuc.json  (yalnizca bu is akisi yazar).
+# Zamani gelmis (zaman <= simdi) ve sonuc.json'da basarili kaydi olmayan
+# ilk ogeyi yukler; her calismada en fazla 1 video.
+# Gizli anahtarlar: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN
 on:
+  schedule:
+    - cron: "20 * * * *"
+  push:
+    paths:
+      - youtube/kuyruk.json
   workflow_dispatch:
-    inputs:
-      klasor:
-        description: "Reels klasoru (or. 10-dal-dusmesi-kasko)"
-        required: true
-      video_url:
-        description: "Video adresi (raw.githubusercontent.com)"
-        required: true
-      cover_url:
-        description: "Kapak adresi (bos birakilirsa kapak eklenmez)"
-        required: false
-        default: ""
-      title:
-        description: "Baslik (en fazla 100 karakter)"
-        required: true
-      description:
-        description: "Aciklama"
-        required: true
-      tags:
-        description: "Virgulle ayrilmis etiketler"
-        required: false
-        default: ""
-      privacy:
-        description: "public / unlisted / private"
-        required: false
-        default: "public"
 
 concurrency:
-  group: youtube-upload
+  group: youtube-upload-${{ github.ref }}
   cancel-in-progress: false
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   upload:
@@ -45,21 +27,29 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: .github
+          sparse-checkout: |
+            .github
+            youtube
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install --quiet google-api-python-client==2.* google-auth==2.*
+      - run: pip install --quiet "google-api-python-client==2.*" "google-auth==2.*"
       - name: Yukle
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-          IN_KLASOR: ${{ inputs.klasor }}
-          IN_VIDEO_URL: ${{ inputs.video_url }}
-          IN_COVER_URL: ${{ inputs.cover_url }}
-          IN_TITLE: ${{ inputs.title }}
-          IN_DESCRIPTION: ${{ inputs.description }}
-          IN_TAGS: ${{ inputs.tags }}
-          IN_PRIVACY: ${{ inputs.privacy }}
         run: python .github/scripts/youtube_upload.py
+      - name: Sonucu kaydet
+        if: always()
+        run: |
+          git config user.name "youtube-uploader"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add youtube/sonuc.json
+          git diff --cached --quiet && exit 0
+          git commit -m "YouTube sonuc: $(cat youtube/.son_klasor 2>/dev/null)"
+          for i in 1 2 3 4; do
+            git pull --rebase --quiet origin "$GITHUB_REF_NAME" && git push --quiet origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            sleep $((i*5))
+          done
+          exit 1
