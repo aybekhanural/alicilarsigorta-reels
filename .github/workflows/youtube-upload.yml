@@ -8,7 +8,7 @@ name: YouTube Shorts yukle
 # Gizli anahtarlar: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN
 on:
   schedule:
-    - cron: "20 * * * *"
+    - cron: "3 * * * *"
   workflow_dispatch:
 
 concurrency:
