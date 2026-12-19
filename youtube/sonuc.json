@@ -106,5 +106,17 @@
     "kapak_islendi_sonra": true,
     "zaman": "2026-12-19T12:41:50+00:00",
     "deneme": 1
+  },
+  "13-kaza-tutanagi": {
+    "durum": "paylasildi",
+    "video_id": "GjuWkdTe19Q",
+    "url": "https://www.youtube.com/shorts/GjuWkdTe19Q",
+    "kanal": "Alıcılar Sigorta",
+    "gizlilik": "public",
+    "cover_url": "https://raw.githubusercontent.com/aybekhanural/alicilarsigorta-reels/c9e6c84d527a5c59e36a432fba8f9c508fc15068/13-kaza-tutanagi/kapak.jpg",
+    "kapak": true,
+    "kapak_islendi_sonra": true,
+    "zaman": "2026-12-19T15:30:34+00:00",
+    "deneme": 1
   }
 }
