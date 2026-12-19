@@ -94,5 +94,17 @@
     "kapak_islendi_sonra": true,
     "zaman": "2026-12-19T09:36:07+00:00",
     "deneme": 1
+  },
+  "05-imm": {
+    "durum": "paylasildi",
+    "video_id": "z9VvYfxC68I",
+    "url": "https://www.youtube.com/shorts/z9VvYfxC68I",
+    "kanal": "Alıcılar Sigorta",
+    "gizlilik": "public",
+    "cover_url": "https://raw.githubusercontent.com/aybekhanural/alicilarsigorta-reels/4bbc09b0564776f58ee4be4e5a8b396215c19c43/05-imm/kapak.jpg",
+    "kapak": true,
+    "kapak_islendi_sonra": true,
+    "zaman": "2026-12-19T12:41:50+00:00",
+    "deneme": 1
   }
 }
