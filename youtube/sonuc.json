@@ -70,5 +70,17 @@
     "kapak_deneme": 1,
     "kapak": true,
     "kapak_islendi_sonra": true
+  },
+  "12-dask-yoksa": {
+    "durum": "paylasildi",
+    "video_id": "5PjnV8kxTJ0",
+    "url": "https://www.youtube.com/shorts/5PjnV8kxTJ0",
+    "kanal": "Alıcılar Sigorta",
+    "gizlilik": "public",
+    "cover_url": "https://raw.githubusercontent.com/aybekhanural/alicilarsigorta-reels/c9e6c84d527a5c59e36a432fba8f9c508fc15068/12-dask-yoksa/kapak.jpg",
+    "kapak": true,
+    "kapak_islendi_sonra": true,
+    "zaman": "2026-12-19T06:46:10+00:00",
+    "deneme": 1
   }
 }
