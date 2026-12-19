@@ -82,5 +82,17 @@
     "kapak_islendi_sonra": true,
     "zaman": "2026-12-19T06:46:10+00:00",
     "deneme": 1
+  },
+  "04-isyeri-paket": {
+    "durum": "paylasildi",
+    "video_id": "duFo-piMxFk",
+    "url": "https://www.youtube.com/shorts/duFo-piMxFk",
+    "kanal": "Alıcılar Sigorta",
+    "gizlilik": "public",
+    "cover_url": "https://raw.githubusercontent.com/aybekhanural/alicilarsigorta-reels/4bbc09b0564776f58ee4be4e5a8b396215c19c43/04-isyeri-paket/kapak.jpg",
+    "kapak": true,
+    "kapak_islendi_sonra": true,
+    "zaman": "2026-12-19T09:36:07+00:00",
+    "deneme": 1
   }
 }
