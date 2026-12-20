@@ -118,5 +118,17 @@
     "kapak_islendi_sonra": true,
     "zaman": "2026-12-19T15:30:34+00:00",
     "deneme": 1
+  },
+  "14-ucuncu-sahis-sorumluluk": {
+    "durum": "paylasildi",
+    "video_id": "qk3PI3CFHVI",
+    "url": "https://www.youtube.com/shorts/qk3PI3CFHVI",
+    "kanal": "Alıcılar Sigorta",
+    "gizlilik": "public",
+    "cover_url": "https://raw.githubusercontent.com/aybekhanural/alicilarsigorta-reels/76658f22acb6aa215259fb7d5cb04845d23daf8c/14-ucuncu-sahis-sorumluluk/kapak.jpg",
+    "kapak": true,
+    "kapak_islendi_sonra": true,
+    "zaman": "2026-12-20T06:48:24+00:00",
+    "deneme": 1
   }
 }
