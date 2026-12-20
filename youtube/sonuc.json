@@ -154,5 +154,17 @@
     "kapak_islendi_sonra": true,
     "zaman": "2026-12-20T12:44:37+00:00",
     "deneme": 1
+  },
+  "15-ferdi-kaza": {
+    "durum": "paylasildi",
+    "video_id": "uF7tiLoeJlg",
+    "url": "https://www.youtube.com/shorts/uF7tiLoeJlg",
+    "kanal": "Alıcılar Sigorta",
+    "gizlilik": "public",
+    "cover_url": "https://raw.githubusercontent.com/aybekhanural/alicilarsigorta-reels/76658f22acb6aa215259fb7d5cb04845d23daf8c/15-ferdi-kaza/kapak.jpg",
+    "kapak": true,
+    "kapak_islendi_sonra": true,
+    "zaman": "2026-12-20T15:35:30+00:00",
+    "deneme": 1
   }
 }
