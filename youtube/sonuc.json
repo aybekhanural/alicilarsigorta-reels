@@ -178,5 +178,17 @@
     "kapak_islendi_sonra": true,
     "zaman": "2026-12-21T07:18:37+00:00",
     "deneme": 1
+  },
+  "09-isveren-mali-sorumluluk": {
+    "durum": "paylasildi",
+    "video_id": "NVEnSRLD9Lg",
+    "url": "https://www.youtube.com/shorts/NVEnSRLD9Lg",
+    "kanal": "Alıcılar Sigorta",
+    "gizlilik": "public",
+    "cover_url": "https://raw.githubusercontent.com/aybekhanural/alicilarsigorta-reels/1c8697fec9febe33e5fc7d8686a38e79ffb6d2a7/09-isveren-mali-sorumluluk/kapak.jpg",
+    "kapak": true,
+    "kapak_islendi_sonra": true,
+    "zaman": "2026-12-21T09:55:53+00:00",
+    "deneme": 1
   }
 }
