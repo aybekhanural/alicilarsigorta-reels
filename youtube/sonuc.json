@@ -166,5 +166,17 @@
     "kapak_islendi_sonra": true,
     "zaman": "2026-12-20T15:35:30+00:00",
     "deneme": 1
+  },
+  "16-tatil-ev-guvenligi": {
+    "durum": "paylasildi",
+    "video_id": "Z7RH1K9ktdE",
+    "url": "https://www.youtube.com/shorts/Z7RH1K9ktdE",
+    "kanal": "Alıcılar Sigorta",
+    "gizlilik": "public",
+    "cover_url": "https://raw.githubusercontent.com/aybekhanural/alicilarsigorta-reels/6c971b8eb845fffd4623991a7adc548c6773247d/16-tatil-ev-guvenligi/kapak.jpg",
+    "kapak": true,
+    "kapak_islendi_sonra": true,
+    "zaman": "2026-12-21T07:18:37+00:00",
+    "deneme": 1
   }
 }
