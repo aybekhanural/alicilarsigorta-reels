@@ -190,5 +190,17 @@
     "kapak_islendi_sonra": true,
     "zaman": "2026-12-21T09:55:53+00:00",
     "deneme": 1
+  },
+  "17-makine-kirilmasi": {
+    "durum": "paylasildi",
+    "video_id": "kHLxI4tqhCE",
+    "url": "https://www.youtube.com/shorts/kHLxI4tqhCE",
+    "kanal": "Alıcılar Sigorta",
+    "gizlilik": "public",
+    "cover_url": "https://raw.githubusercontent.com/aybekhanural/alicilarsigorta-reels/6c971b8eb845fffd4623991a7adc548c6773247d/17-makine-kirilmasi/kapak.jpg",
+    "kapak": true,
+    "kapak_islendi_sonra": true,
+    "zaman": "2026-12-21T15:47:02+00:00",
+    "deneme": 1
   }
 }
