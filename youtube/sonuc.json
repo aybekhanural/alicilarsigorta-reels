@@ -214,5 +214,17 @@
     "kapak_islendi_sonra": true,
     "zaman": "2026-12-22T06:58:10+00:00",
     "deneme": 1
+  },
+  "19-is-durmasi": {
+    "durum": "paylasildi",
+    "video_id": "HrswfFZTklk",
+    "url": "https://www.youtube.com/shorts/HrswfFZTklk",
+    "kanal": "Alıcılar Sigorta",
+    "gizlilik": "public",
+    "cover_url": "https://raw.githubusercontent.com/aybekhanural/alicilarsigorta-reels/69ac9d6c5c19f98bca21d04d7226fcda39606271/19-is-durmasi/kapak.jpg",
+    "kapak": true,
+    "kapak_islendi_sonra": true,
+    "zaman": "2026-12-22T15:45:47+00:00",
+    "deneme": 1
   }
 }
