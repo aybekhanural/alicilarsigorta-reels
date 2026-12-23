@@ -226,5 +226,17 @@
     "kapak_islendi_sonra": true,
     "zaman": "2026-12-22T15:45:47+00:00",
     "deneme": 1
+  },
+  "20-tasiyici-sorumluluk": {
+    "durum": "paylasildi",
+    "video_id": "STG775-DkhA",
+    "url": "https://www.youtube.com/shorts/STG775-DkhA",
+    "kanal": "Alıcılar Sigorta",
+    "gizlilik": "public",
+    "cover_url": "https://raw.githubusercontent.com/aybekhanural/alicilarsigorta-reels/68c29748be196d9f67323d6d09db3d6215d9009d/20-tasiyici-sorumluluk/kapak.jpg",
+    "kapak": true,
+    "kapak_islendi_sonra": true,
+    "zaman": "2026-12-23T06:57:53+00:00",
+    "deneme": 1
   }
 }
