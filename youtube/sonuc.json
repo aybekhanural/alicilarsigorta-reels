@@ -238,5 +238,17 @@
     "kapak_islendi_sonra": true,
     "zaman": "2026-12-23T06:57:53+00:00",
     "deneme": 1
+  },
+  "21-tarsim": {
+    "durum": "paylasildi",
+    "video_id": "uFEx_ltVPfU",
+    "url": "https://www.youtube.com/shorts/uFEx_ltVPfU",
+    "kanal": "Alıcılar Sigorta",
+    "gizlilik": "public",
+    "cover_url": "https://raw.githubusercontent.com/aybekhanural/alicilarsigorta-reels/68c29748be196d9f67323d6d09db3d6215d9009d/21-tarsim/kapak.jpg",
+    "kapak": true,
+    "kapak_islendi_sonra": true,
+    "zaman": "2026-12-23T15:45:35+00:00",
+    "deneme": 1
   }
 }
