@@ -262,5 +262,17 @@
     "kapak_islendi_sonra": true,
     "zaman": "2026-12-24T06:58:00+00:00",
     "deneme": 1
+  },
+  "23-mesleki-sorumluluk": {
+    "durum": "paylasildi",
+    "video_id": "IE2US_Oc89g",
+    "url": "https://www.youtube.com/shorts/IE2US_Oc89g",
+    "kanal": "Alıcılar Sigorta",
+    "gizlilik": "public",
+    "cover_url": "https://raw.githubusercontent.com/aybekhanural/alicilarsigorta-reels/7cddd2337c559c82b489ea9432ec3b4da7676ed1/23-mesleki-sorumluluk/kapak.jpg",
+    "kapak": true,
+    "kapak_islendi_sonra": true,
+    "zaman": "2026-12-24T15:46:34+00:00",
+    "deneme": 1
   }
 }
