@@ -250,5 +250,17 @@
     "kapak_islendi_sonra": true,
     "zaman": "2026-12-23T15:45:35+00:00",
     "deneme": 1
+  },
+  "22-hasarsizlik-indirimi": {
+    "durum": "paylasildi",
+    "video_id": "AWdNC_wGxYU",
+    "url": "https://www.youtube.com/shorts/AWdNC_wGxYU",
+    "kanal": "Alıcılar Sigorta",
+    "gizlilik": "public",
+    "cover_url": "https://raw.githubusercontent.com/aybekhanural/alicilarsigorta-reels/7cddd2337c559c82b489ea9432ec3b4da7676ed1/22-hasarsizlik-indirimi/kapak.jpg",
+    "kapak": true,
+    "kapak_islendi_sonra": true,
+    "zaman": "2026-12-24T06:58:00+00:00",
+    "deneme": 1
   }
 }
