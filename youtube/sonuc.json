@@ -274,5 +274,17 @@
     "kapak_islendi_sonra": true,
     "zaman": "2026-12-24T15:46:34+00:00",
     "deneme": 1
+  },
+  "24-kiraci-dask": {
+    "durum": "paylasildi",
+    "video_id": "a2hYOtysvDY",
+    "url": "https://www.youtube.com/shorts/a2hYOtysvDY",
+    "kanal": "Alıcılar Sigorta",
+    "gizlilik": "public",
+    "cover_url": "https://raw.githubusercontent.com/aybekhanural/alicilarsigorta-reels/bf7ca6a2e307644004045e6db94482ecff2ccf21/24-kiraci-dask/kapak.jpg",
+    "kapak": true,
+    "kapak_islendi_sonra": true,
+    "zaman": "2026-12-25T13:52:32+00:00",
+    "deneme": 1
   }
 }
