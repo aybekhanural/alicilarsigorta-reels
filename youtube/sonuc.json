@@ -286,5 +286,17 @@
     "kapak_islendi_sonra": true,
     "zaman": "2026-12-25T13:52:32+00:00",
     "deneme": 1
+  },
+  "25-seyahat-saglik": {
+    "durum": "paylasildi",
+    "video_id": "jJtloIotK1M",
+    "url": "https://www.youtube.com/shorts/jJtloIotK1M",
+    "kanal": "Alıcılar Sigorta",
+    "gizlilik": "public",
+    "cover_url": "https://raw.githubusercontent.com/aybekhanural/alicilarsigorta-reels/bf7ca6a2e307644004045e6db94482ecff2ccf21/25-seyahat-saglik/kapak.jpg",
+    "kapak": true,
+    "kapak_islendi_sonra": true,
+    "zaman": "2026-12-25T15:39:58+00:00",
+    "deneme": 1
   }
 }
