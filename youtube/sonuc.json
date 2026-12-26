@@ -298,5 +298,17 @@
     "kapak_islendi_sonra": true,
     "zaman": "2026-12-25T15:39:58+00:00",
     "deneme": 1
+  },
+  "26-elektronik-cihaz": {
+    "durum": "paylasildi",
+    "video_id": "1CLxetP0dVY",
+    "url": "https://www.youtube.com/shorts/1CLxetP0dVY",
+    "kanal": "Alıcılar Sigorta",
+    "gizlilik": "public",
+    "cover_url": "https://raw.githubusercontent.com/aybekhanural/alicilarsigorta-reels/42c627fa51d51245ad5d65c6264e5bb8c55f0845/26-elektronik-cihaz/kapak.jpg",
+    "kapak": true,
+    "kapak_islendi_sonra": true,
+    "zaman": "2026-12-26T06:50:47+00:00",
+    "deneme": 1
   }
 }
