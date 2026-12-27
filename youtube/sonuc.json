@@ -330,9 +330,10 @@
     "kanal": "Alıcılar Sigorta",
     "gizlilik": "public",
     "cover_url": "https://raw.githubusercontent.com/aybekhanural/alicilarsigorta-reels/d2eda08c6162578e299fdd6c48817b0e6db3c6ec/alis-01-garaj/kapak.jpg",
-    "kapak": false,
-    "kapak_hata": "HTTP Error 503: Backend.max_conn reached",
+    "kapak": true,
     "zaman": "2026-12-27T06:50:19+00:00",
-    "deneme": 1
+    "deneme": 1,
+    "kapak_deneme": 1,
+    "kapak_islendi_sonra": true
   }
 }
