@@ -335,5 +335,17 @@
     "deneme": 1,
     "kapak_deneme": 1,
     "kapak_islendi_sonra": true
+  },
+  "aksam-02-yolda-kaldim": {
+    "durum": "paylasildi",
+    "video_id": "qu3LC6SlE3E",
+    "url": "https://www.youtube.com/shorts/qu3LC6SlE3E",
+    "kanal": "Alıcılar Sigorta",
+    "gizlilik": "public",
+    "cover_url": "https://raw.githubusercontent.com/aybekhanural/alicilarsigorta-reels/ffc6596c2198f73d45972d4fd4cdee54705147f7/aksam-02-yolda-kaldim/kapak.jpg",
+    "kapak": true,
+    "kapak_islendi_sonra": true,
+    "zaman": "2026-12-27T15:30:51+00:00",
+    "deneme": 1
   }
 }
