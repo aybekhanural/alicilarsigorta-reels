@@ -359,5 +359,17 @@
     "kapak_islendi_sonra": true,
     "zaman": "2026-12-28T07:19:02+00:00",
     "deneme": 1
+  },
+  "aksam-03-evi-su-basti": {
+    "durum": "paylasildi",
+    "video_id": "Lq8P_Zo07ws",
+    "url": "https://www.youtube.com/shorts/Lq8P_Zo07ws",
+    "kanal": "Alıcılar Sigorta",
+    "gizlilik": "public",
+    "cover_url": "https://raw.githubusercontent.com/aybekhanural/alicilarsigorta-reels/2b08b0285def5d8da4c099912faa89c003d7aab7/aksam-03-evi-su-basti/kapak.jpg",
+    "kapak": true,
+    "kapak_islendi_sonra": true,
+    "zaman": "2026-12-28T15:48:15+00:00",
+    "deneme": 1
   }
 }
