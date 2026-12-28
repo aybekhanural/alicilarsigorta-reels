@@ -347,5 +347,17 @@
     "kapak_islendi_sonra": true,
     "zaman": "2026-12-27T15:30:51+00:00",
     "deneme": 1
+  },
+  "alis-02-ocak": {
+    "durum": "paylasildi",
+    "video_id": "2uPhJmoO0pE",
+    "url": "https://www.youtube.com/shorts/2uPhJmoO0pE",
+    "kanal": "Alıcılar Sigorta",
+    "gizlilik": "public",
+    "cover_url": "https://raw.githubusercontent.com/aybekhanural/alicilarsigorta-reels/d2eda08c6162578e299fdd6c48817b0e6db3c6ec/alis-02-ocak/kapak.jpg",
+    "kapak": true,
+    "kapak_islendi_sonra": true,
+    "zaman": "2026-12-28T07:19:02+00:00",
+    "deneme": 1
   }
 }
