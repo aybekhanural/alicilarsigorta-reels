@@ -371,5 +371,17 @@
     "kapak_islendi_sonra": true,
     "zaman": "2026-12-28T15:48:15+00:00",
     "deneme": 1
+  },
+  "alis-03-kirmizi-isik": {
+    "durum": "paylasildi",
+    "video_id": "jcLE1ogJuwc",
+    "url": "https://www.youtube.com/shorts/jcLE1ogJuwc",
+    "kanal": "Alıcılar Sigorta",
+    "gizlilik": "public",
+    "cover_url": "https://raw.githubusercontent.com/aybekhanural/alicilarsigorta-reels/d2eda08c6162578e299fdd6c48817b0e6db3c6ec/alis-03-kirmizi-isik/kapak.jpg",
+    "kapak": true,
+    "kapak_islendi_sonra": true,
+    "zaman": "2026-12-29T07:15:01+00:00",
+    "deneme": 1
   }
 }
