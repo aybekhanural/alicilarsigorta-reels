@@ -407,5 +407,17 @@
     "kapak_islendi_sonra": true,
     "zaman": "2026-12-30T15:47:03+00:00",
     "deneme": 1
+  },
+  "ozel-2027-yilbasi": {
+    "durum": "paylasildi",
+    "video_id": "w4_ciAz67cw",
+    "url": "https://www.youtube.com/shorts/w4_ciAz67cw",
+    "kanal": "Alıcılar Sigorta",
+    "gizlilik": "public",
+    "cover_url": "https://raw.githubusercontent.com/aybekhanural/alicilarsigorta-reels/d47a6c9f3031b3339360804cd27a9232dc0f83f8/ozel-2027-yilbasi/kapak.jpg",
+    "kapak": true,
+    "kapak_islendi_sonra": true,
+    "zaman": "2026-12-31T07:02:50+00:00",
+    "deneme": 1
   }
 }
