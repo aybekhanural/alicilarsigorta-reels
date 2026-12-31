@@ -419,5 +419,17 @@
     "kapak_islendi_sonra": true,
     "zaman": "2026-12-31T07:02:50+00:00",
     "deneme": 1
+  },
+  "cizgi-01-tamamlayici-saglik": {
+    "durum": "paylasildi",
+    "video_id": "OTDcrsUfAVg",
+    "url": "https://www.youtube.com/shorts/OTDcrsUfAVg",
+    "kanal": "Alıcılar Sigorta",
+    "gizlilik": "public",
+    "cover_url": "https://raw.githubusercontent.com/aybekhanural/alicilarsigorta-reels/91ef510b80168fef24f8ab1638557f158f7f481b/cizgi-01-tamamlayici-saglik/kapak.jpg",
+    "kapak": true,
+    "kapak_islendi_sonra": true,
+    "zaman": "2026-12-31T15:46:02+00:00",
+    "deneme": 1
   }
 }
