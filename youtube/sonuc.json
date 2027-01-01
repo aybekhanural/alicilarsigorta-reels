@@ -431,5 +431,17 @@
     "kapak_islendi_sonra": true,
     "zaman": "2026-12-31T15:46:02+00:00",
     "deneme": 1
+  },
+  "alis-05-hortum": {
+    "durum": "paylasildi",
+    "video_id": "cQMUM4C5Drk",
+    "url": "https://www.youtube.com/shorts/cQMUM4C5Drk",
+    "kanal": "Alıcılar Sigorta",
+    "gizlilik": "public",
+    "cover_url": "https://raw.githubusercontent.com/aybekhanural/alicilarsigorta-reels/f80a10f21ec8e089191bf3881328761bd1ac24b2/alis-05-hortum/kapak.jpg",
+    "kapak": true,
+    "kapak_islendi_sonra": true,
+    "zaman": "2027-01-01T07:05:35+00:00",
+    "deneme": 1
   }
 }
