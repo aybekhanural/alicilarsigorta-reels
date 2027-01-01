@@ -443,5 +443,17 @@
     "kapak_islendi_sonra": true,
     "zaman": "2027-01-01T07:05:35+00:00",
     "deneme": 1
+  },
+  "ozel-50cc-trafik-sigortasi": {
+    "durum": "paylasildi",
+    "video_id": "XtrPpbp3t7o",
+    "url": "https://www.youtube.com/shorts/XtrPpbp3t7o",
+    "kanal": "Alıcılar Sigorta",
+    "gizlilik": "public",
+    "cover_url": "https://raw.githubusercontent.com/aybekhanural/alicilarsigorta-reels/04d450f37ccd51c4138cfa73f6832e3795f9400d/ozel-50cc-trafik-sigortasi/kapak.jpg",
+    "kapak": true,
+    "kapak_islendi_sonra": true,
+    "zaman": "2027-01-01T14:13:08+00:00",
+    "deneme": 1
   }
 }
