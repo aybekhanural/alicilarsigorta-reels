@@ -455,5 +455,17 @@
     "kapak_islendi_sonra": true,
     "zaman": "2027-01-01T14:13:08+00:00",
     "deneme": 1
+  },
+  "cizgi-02-trafik-sigortasi": {
+    "durum": "paylasildi",
+    "video_id": "l5GfJCqgBPk",
+    "url": "https://www.youtube.com/shorts/l5GfJCqgBPk",
+    "kanal": "Alıcılar Sigorta",
+    "gizlilik": "public",
+    "cover_url": "https://raw.githubusercontent.com/aybekhanural/alicilarsigorta-reels/a0cf58e295a3f8cde5aff1f825b4cb3335fc54d3/cizgi-02-trafik-sigortasi/kapak.jpg",
+    "kapak": true,
+    "kapak_islendi_sonra": true,
+    "zaman": "2027-01-01T17:15:51+00:00",
+    "deneme": 1
   }
 }
