@@ -479,5 +479,17 @@
     "kapak_islendi_sonra": true,
     "zaman": "2027-01-02T13:27:32+00:00",
     "deneme": 1
+  },
+  "ozel-50cc-ekmek": {
+    "durum": "paylasildi",
+    "video_id": "Hw4MsvJ9WNU",
+    "url": "https://www.youtube.com/shorts/Hw4MsvJ9WNU",
+    "kanal": "Alıcılar Sigorta",
+    "gizlilik": "public",
+    "cover_url": "https://raw.githubusercontent.com/aybekhanural/alicilarsigorta-reels/cb9787210b8bf1a95544859e499fc5450b2e0945/ozel-50cc-ekmek/kapak.jpg",
+    "kapak": true,
+    "kapak_islendi_sonra": true,
+    "zaman": "2027-01-02T17:59:47+00:00",
+    "deneme": 1
   }
 }
