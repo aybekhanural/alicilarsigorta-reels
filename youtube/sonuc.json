@@ -467,5 +467,17 @@
     "kapak_islendi_sonra": true,
     "zaman": "2027-01-01T17:15:51+00:00",
     "deneme": 1
+  },
+  "alis-04-lastik": {
+    "durum": "paylasildi",
+    "video_id": "56M1xCTNWNw",
+    "url": "https://www.youtube.com/shorts/56M1xCTNWNw",
+    "kanal": "Alıcılar Sigorta",
+    "gizlilik": "public",
+    "cover_url": "https://raw.githubusercontent.com/aybekhanural/alicilarsigorta-reels/067c7155eaa2a06f6c6902c13a7991f439e52b19/alis-04-lastik/kapak.jpg",
+    "kapak": true,
+    "kapak_islendi_sonra": true,
+    "zaman": "2027-01-02T13:27:32+00:00",
+    "deneme": 1
   }
 }
